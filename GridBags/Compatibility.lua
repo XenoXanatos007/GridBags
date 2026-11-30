@@ -17,7 +17,9 @@ function C:NativeVisibility(owner, visible)
     self.suppressed = {}
     if (wasSuppressed or owner.nativeFiltersMode) and owner.sceneName and not IsInGamepadPreferredMode() then
         local context = GridBagsAdvancedFilters and GridBagsAdvancedFilters:GetContext(owner)
-        local deposit = not owner:IsBankScene() or context == INVENTORY_BACKPACK
+        local deposit
+        if owner:IsBankScene() then deposit = context == INVENTORY_BACKPACK
+        else deposit = not INVENTORY_FRAGMENT or INVENTORY_FRAGMENT:IsShowing() end
         if ZO_PlayerInventory then ZO_PlayerInventory:SetHidden(not deposit) end
         if ZO_PlayerBank then ZO_PlayerBank:SetHidden(deposit) end
         if ZO_PlayerBankMenu then ZO_PlayerBankMenu:SetHidden(not owner:IsBankScene()) end

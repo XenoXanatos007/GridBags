@@ -413,7 +413,7 @@ function U:Update(routing)
             local recipient = recipients[id]
             lines[#lines + 1] = string.format("%d for %s (%d named plan(s))", recipient.qty, routing:Name(id), recipient.plans)
         end
-        lines[#lines + 1] = "Confirm approves this stack's named route. All applies only to this frozen bank-visit queue."
+        lines[#lines + 1] = "Confirm approves this stack's named route. All applies to the current queue, including stacks waiting for space."
         self.confirmText:SetText(table.concat(lines, "\n"))
         local textHeight = #lines * 26 + 48
         self.confirmText:SetDimensions(660, textHeight)
@@ -516,7 +516,7 @@ function U:Initialize(owner)
     }
     self.saveRuleButton = Button(self.editor, "Save rule changes", 20, 507, 240, function() self:Save(self.ruleKind) end)
     for _, c in ipairs({self.sourceButton,self.kindButton,self.replaceButton,self.enabledButton,self.saveRuleButton}) do c:SetHidden(true) end
-    Label(self.editor, "New plans never change the current frozen bank queue. Source protections override all approvals. Gear deliveries go to inventory; nothing auto-equips.", 20, 555, 660)
+    Label(self.editor, "Use Start / Continue transfers at the bank to include new plans. Source protections override approvals. Gear deliveries go to inventory.", 20, 555, 660)
     self.editorMessage = Label(self.editor, "", 20, 615, 660)
     self.editorMessage:SetDimensions(660, 60)
 

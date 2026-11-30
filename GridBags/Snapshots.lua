@@ -135,6 +135,7 @@ end
 
 function S:GetSelected(owner)
     -- The current character is ALWAYS read live, even if its record exists.
+    if owner:IsQuickslotScene() then return nil end
     if not owner.selectedCharacter or owner.selectedCharacter == self.characterId then return nil end
     if owner.selectedCharacter == BANK_KEY then return owner.saved.bankSnapshots[self.world] end
     local record = self.records[owner.selectedCharacter]

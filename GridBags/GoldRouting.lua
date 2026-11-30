@@ -284,6 +284,7 @@ function G:Close()
 end
 
 function G:Notify()
+    if self.owner and self.owner.UpdateTransferControls then self.owner:UpdateTransferControls() end
     if GridBagsGoldUI then GridBagsGoldUI:Update() end
 end
 

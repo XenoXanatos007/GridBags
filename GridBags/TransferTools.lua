@@ -120,7 +120,7 @@ function T:Report()
     lines[#lines + 1] = "Recent outcomes (private details omitted):"
     for index = math.max(1, #A.data.history - 19), #A.data.history do
         local e = A.data.history[index]
-        local kinds={item=true,gold=true,rule=true,control=true,error=true}
+        local kinds={item=true,gold=true,rule=true,control=true,error=true,vendor=true}
         local outcomes={success=true,requested=true,waiting=true,skipped=true,review=true,failed=true,control=true}
         lines[#lines + 1] = tostring(e.at) .. " " .. (kinds[e.kind] and e.kind or "unknown") .. " " .. (outcomes[e.outcome] and e.outcome or "unknown") .. " " .. A:SafeCode(e.code)
     end

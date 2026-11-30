@@ -1,8 +1,8 @@
 ## Title: GridBags
 ## Description: Keyboard and mouse backpack and personal bank grids. Early prototype.
 ## Author: XenoXanatos
-## Version: 0.15.3
-## AddOnVersion: 25
+## Version: 0.18.1
+## AddOnVersion: 30
 ## APIVersion: 101051
 ## SavedVariables: GridBagsSavedVariables
 ## OptionalDependsOn: AdvancedFilters LibFilters-3.0 LibAddonMenu-2.0 LibCustomMenu ResearchAssistant CharacterKnowledge CraftStoreFixedAndImproved BankManagerRevived
@@ -31,4 +31,5 @@ DeliveryUI.lua
 ProtectionUI.lua
 RecipeGatherUI.lua
 AdvancedFilters.lua
+Vendor.lua
 GridBags.lua
