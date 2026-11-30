@@ -2,11 +2,11 @@
 
 Keyboard and mouse inventory grids and account inventory planning for The Elder Scrolls Online, by **XenoXanatos**.
 
-GridBags 0.15.3 replaces backpack and personal-bank lists with searchable grids, while preserving native item actions. The first public beta packages the runtime tested during development; broader player and addon combinations still need testing.
+GridBags 0.18.1 adds merchant buy and sell grids to the searchable backpack and personal bank, along with reviewed sales and better use of space during bank visits.
 
 ## Download and install
 
-Download **GridBags-0.15.3-beta.1.zip** from the GitHub prerelease assets, or the approved ESOUI listing when available. The GitHub Source code archives are development checkouts, not the installable addon ZIP.
+Download **GridBags-0.18.1-beta.2.zip** from the [GitHub prerelease](https://github.com/XenoXanatos007/GridBags/releases/tag/v0.18.1-beta.2) or visit [GridBags on ESOUI](https://www.esoui.com/downloads/info5081-GridBagsBeta.html). Use the ZIP named GridBags rather than the GitHub Source code archives.
 
 Extract the `GridBags` folder into your ESO `live/AddOns` folder. Verify `AddOns/GridBags/GridBags.txt` exists, enable the addon and reload the UI. Open inventory with the usual key or visit a personal banker. Standard view returns to ESO's list; its GridBags view button brings back the grid. `/gridbags` also toggles it.
 
@@ -15,6 +15,11 @@ New installations contain **no automatic transfer rules or plans**. Your own acc
 Disable **GridList**, **GridPadInventory** and **BankManagerRevived** for initial testing. GridBags refuses planned transfers while BankManagerRevived is loaded to avoid two automatic movers competing.
 
 ## Features
+
+- Merchant stock on the left, live backpack on the right, and access to native Buyback and Repair. Mark backpack stacks with **S** in **Mark items** mode for individual sale approval.
+- ESO Junk opens a batch preview at a merchant or through **Sell junk…**. Each stack, quantity, and value is listed before confirmation. Locked and reserved items stay protected. GridBags sale marks always use individual review.
+- Bank transfers reassess space after verified moves. Use **Start / Continue transfers** to pick up new plans during a visit.
+- Quickslot setup with ESO's wheel and an eligible backpack grid, padlock icons, and native backpack and bank capacity upgrade dialogs.
 
 - Backpack grid and side-by-side backpack/bank grids, searches, filters, row scrolling, movable/lockable layout, tooltips and native item actions.
 - Searchable snapshots of other characters' backpacks and equipped gear, plus the last observed account bank. The active character stays live.
@@ -63,7 +68,7 @@ See the [testing checklist](docs/beta-testing.md), [changelog](CHANGELOG.md) and
 
 Report problems through this repository's Issues. Include version, reproduction steps and relevant reason codes. Log > Report provides a redacted diagnostic report. Do not post complete SavedVariables, private inventory data or unreviewed screenshots publicly.
 
-Automated validation: **905 Lua 5.1 mocked behavior checks**, plus 39 optional installed-addon contract checks. Saved-data replays are additional mock evidence. Game tests have confirmed the main inventory/bank, routing, ingredient gathering and exact-item reconciliation flows on the development setup; wider beta testing remains necessary.
+Automated validation: **967 Lua 5.1 mocked behavior checks**, plus 39 optional installed-addon contract checks. Saved-data replays are additional mock evidence. Game tests have confirmed the main inventory/bank, routing, ingredient gathering and exact-item reconciliation flows on the development setup; wider beta testing remains necessary.
 
 ## License
 

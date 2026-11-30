@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.18.1 — public beta 2
+
+- Added searchable merchant Buy and Sell grids with Buyback and Repair access.
+- Added separate sale marks and individual stack review, alongside a confirmed batch preview for native ESO Junk. The Junk preview opens on arrival when eligible stock exists and can also be opened manually.
+- Verify sales through the ESO receipt or new matching Buyback evidence together with the backpack change. Stop and log an uncertain sale.
+- Reassess capacity after verified personal-bank moves and continue eligible transfers during the same visit. Added **Start / Continue transfers** for new plans and space changes.
+- Added Quickslots, padlock indicators, and backpack and bank capacity upgrade controls. Separated summary and action rows in the footer.
+
 ## 0.15.3 — first public beta
 
 - Keyboard/mouse backpack and side-by-side personal-bank grids with search, scrolling and native item actions.
