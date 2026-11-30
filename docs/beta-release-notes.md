@@ -1,15 +1,11 @@
-# GridBags 0.15.3 — Beta 1
+# GridBags 0.18.1 — Beta 2
 
-First public beta for PC keyboard/mouse. The addon manifest remains 0.15.3 (AddOnVersion 25, API 101051); the prerelease tag is `v0.15.3-beta.1`.
+Download **GridBags-0.18.1-beta.2.zip** and extract its GridBags folder into ESO's live/AddOns directory. Enable the addon and reload the UI. The runtime is 0.18.1 (AddOnVersion 30, API 101051), for PC keyboard and mouse.
 
-Download **GridBags-0.15.3-beta.1.zip** from the release assets and extract its `GridBags` folder into your ESO `live/AddOns` folder. Do not install the GitHub Source code archive as an addon.
+- Merchant Buy and Sell grids with Buyback and Repair. Individual GridBags sale marks require one confirmation per stack.
+- Native ESO Junk has one batch confirmation and a list of every eligible stack and its value. Open the preview automatically at a merchant, from Sell junk, or with the native shortcut. Locked items and individually marked stacks are excluded.
+- Same-visit bank reassessment, Start / Continue transfers, the Quickslots grid and ESO wheel, padlocks, and capacity upgrade controls.
 
-Includes inventory/bank grids, searchable snapshots, optional filter/knowledge/decorator integrations, explicit item and gold planning, profession routing, known-recipe ingredient gathering and exact unique-item delivery reconciliation. See the README and beta testing checklist for details and limits.
+967 mocked behavior checks passed. A live merchant test verified all five approved Junk stacks through Buyback and matching backpack changes, with no uncertain outcomes. A live bank test also verified three moves.
 
-No required libraries; optional integrations need separate installation. Disable GridList, GridPadInventory and BankManagerRevived during initial testing. New installations have no automatic transfer rules or plans enabled. Character snapshots and routing are restricted to the player's own account/world.
-
-905 mocked behavior checks passed. Additional installed-addon contract checks and actual saved-data replays passed. In-game development tests confirmed main grid/bank interactions, routing, ingredient gathering and reconciliation; wider beta testing is still required.
-
-The ZIP includes only the addon and its MIT license/install note. It includes no player SavedVariables, inventories, logs, credentials, third-party libraries, test tooling or unrelated project files.
-
-Report bugs through Issues, using reproduction steps and redacted diagnostics. Inspect uncertain transfers before cancelling or replanning; cancellation never reverses completed moves.
+Report issues with your version, steps, and a redacted Log > Report. See the repository testing checklist for compatibility and installation details.

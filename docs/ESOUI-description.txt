@@ -1,7 +1,15 @@
 [SIZE=4][B]GridBags (Beta) - Keyboard and Mouse Inventory Grids[/B][/SIZE]
 By XenoXanatos
 
-GridBags replaces backpack and personal-bank lists with searchable grids and adds account inventory planning. This is the first public beta of the tested 0.15.3 runtime. Feedback on different characters, setups and addon combinations is welcome.
+GridBags replaces backpack and personal-bank lists with searchable grids and adds account inventory planning. The 0.18.1 beta adds merchant grids, safety checks for reviewed sales, Quickslots, and more efficient bank visits. Feedback on different characters, setups and addon combinations is welcome.
+
+[B]New in 0.18.1[/B]
+[LIST]
+[*]Merchant Buy and Sell grids with native Buyback and Repair access.
+[*]Use S in Mark items mode for individual stack confirmations. ESO Junk is separate and has a confirmed batch preview listing quantities and sale values. Locked items and individually marked stacks stay out of that batch.
+[*]Bank transfers reassess capacity after verified moves. Use Start / Continue transfers to pick up new plans during the visit.
+[*]Quickslot setup, padlock overlays and backpack/bank capacity upgrade controls.
+[/LIST]
 
 [B]Features[/B]
 [LIST]
@@ -17,7 +25,7 @@ GridBags replaces backpack and personal-bank lists with searchable grids and add
 [/LIST]
 
 [B]Installation[/B]
-Extract the GridBags folder into your ESO live/AddOns directory. Check that AddOns/GridBags/GridBags.txt exists, enable the addon and reload the UI. Open inventory normally or visit a personal banker. Standard view restores ESO's list; its GridBags view button returns to the grid. /gridbags also toggles it.
+Extract the GridBags folder into your ESO live/AddOns directory. Check that AddOns/GridBags/GridBags.txt exists, enable the addon and reload the UI. Open inventory normally, visit a personal banker, or talk to a regular merchant. Standard view restores ESO's list; its GridBags view button returns to the grid. /gridbags also toggles it.
 
 [B]Dependencies and compatibility[/B]
 No required external libraries. Optional: AdvancedFilters, LibFilters-3.0, LibAddonMenu-2.0, LibCustomMenu, ResearchAssistant, CharacterKnowledge and CraftStoreFixedAndImproved. Install their dependencies separately; libraries are not bundled.
@@ -29,7 +37,7 @@ PC keyboard/mouse, API 101051. New installations include no automatic rules or p
 
 Gather supports learned, skill-qualified food/drink/furnishing recipes from the native recipe catalogue. Crafting remains manual. Release the recipe's ingredient hold under Requests / release after crafting. Gear suggestions deliver to the recipient's inventory; they never automatically equip, deconstruct or research.
 
-905 automated mocked behavior checks passed, plus optional addon contract tests. Core flows have been tested in game on the development setup. Wider beta feedback is still needed; compatibility with every addon combination is not guaranteed.
+967 automated mocked behavior checks passed, plus optional addon contract tests. Core flows have been tested in game on the development setup. Wider beta feedback is still needed; compatibility with every addon combination is not guaranteed.
 
 [B]Feedback[/B]
 Please include the GridBags version, steps to reproduce, expected/actual result and relevant reason codes or Lua error. Log > Report creates a redacted troubleshooting report. Review it before posting. Do not upload complete SavedVariables, account identifiers or private inventory screenshots publicly.

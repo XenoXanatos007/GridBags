@@ -1,4 +1,4 @@
-# First beta testing
+# Beta testing
 
 Use the installable ZIP attached to the GitHub prerelease or the approved ESOUI download. Extract its `GridBags` folder directly into your ESO `live/AddOns` folder, beside your other addons. The result must be `AddOns/GridBags/GridBags.txt`, without an extra nested folder. Enable GridBags and reload the UI.
 
@@ -14,6 +14,10 @@ Start on one character with inexpensive items. New installations have no transfe
 6. Select a known, skill-qualified food/drink/furnishing recipe and choose Gather ingredients. Compare required quantities, existing supplies, incoming plans and proposed source stacks. Exclude one source, confirm, and perform the needed bank visits. Unknown recipes must not be eligible. After crafting manually, release the request's ingredient hold under Requests / release.
 7. Test deconstruction/research suggestions using refreshed profession/knowledge snapshots. These plan delivery to the recipient's backpack; they do not deconstruct, research or equip anything.
 8. If an exact unique gear item reaches its intended recipient outside the queue, its old source/bank delivery records should complete on login or a new bank visit. One arrival entry represents one physical item, even if several old records referred to it. Stackable materials and uncertain-result holds are not cleared this way.
+9. At a nearly full bank, test mixed transfers and verify the log as moves free slots. Make a new plan before closing the bank, then use **Start / Continue transfers**.
+10. Assign, replace, and clear a quickslot. Inspect locked stacks and open both capacity upgrade dialogs without purchasing.
+11. At a regular merchant, try the Buy grid, Buyback, and Repair. Mark two inexpensive stacks with **S** and confirm them separately. Check that the sell key and double-click cannot sell a locked item.
+12. Mark inexpensive stacks using ESO's Junk action. Review and cancel the automatic preview, then use **Sell junk…** to inspect and confirm the batch. Check the sale quantities and receipts or Buyback evidence in the log. A stack with both marks should only appear in the individual review.
 
 ## Reporting problems
 
