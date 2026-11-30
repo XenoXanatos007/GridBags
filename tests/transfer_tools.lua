@@ -47,11 +47,14 @@ local function last()return A.data.history[#A.data.history]end
 
 reset();local s=item("Private Ore",100);bags[BAG_BACKPACK][0]=s;sizes[BAG_BANK]=0
 local p=plan(characterId,"A",s,20,"advance");R:Open()
-check(last().code=="BANK_FULL"and last().reason:find("Bank is full",1,true),"bank-full skip has a concrete reason code")
-check(last().outcome=="skipped"and #requests==0 and p.state=="source","full bank is not recorded as a successful request")
+local blocked=A.data.history[#A.data.history-1]
+check(blocked.code=="BANK_FULL"and blocked.reason:find("Bank is full",1,true),"bank-full deferral has a concrete reason code")
+check(blocked.outcome=="waiting"and #requests==0 and p.state=="source"and last().code=="ITEM_SESSION_CAPACITY",
+ "full bank is logged as a capacity stop without a request")
 reset();s=item("ore",100);bags[BAG_BANK][0]=s;sizes[BAG_BACKPACK]=0
 p=plan(R.BANK,characterId,s,20,"advance");R:Open()
-check(last().code=="INVENTORY_FULL"and last().reason:find("Inventory is full",1,true),"inventory-full withdrawal separately identified")
+blocked=A.data.history[#A.data.history-1]
+check(blocked.code=="INVENTORY_FULL"and blocked.reason:find("Inventory is full",1,true),"inventory-full withdrawal separately identified")
 reset();s=item("ore",100);p=plan(characterId,"A",s,20);R:Open()
 check(last().code=="ITEM_MISSING"and last().outcome=="waiting"and last().observedAt==timestamp-3600,"missing planned item logs its observation evidence")
 reset();s=item("ore",100);bags[BAG_BACKPACK][0]=s;p=plan(characterId,"A",s,20);R:Open();bags[BAG_BACKPACK][0]=item("ore",100);R:Confirm(false)
@@ -70,7 +73,8 @@ check(last().outcome=="requested"and last().code=="REQUESTED","request recorded 
 apply();check(last().outcome=="success"and last().code=="VERIFIED_MOVE","observed success is logged")
 check(last().source==characterId and last().destination==R.BANK and last().allocations[1].destination=="A","physical and planned recipient recorded separately")
 check(last().observedSourceCount==80 and last().observedDestinationCount==20,"receipt counts available in detail")
-local count=#A.data.history;R:Tick();R:Open();check(#A.data.history==count,"completed visit reload does not duplicate receipts")
+R:Tick();check(last().code=="ITEM_SESSION_IDLE","completed session logs its stop reason")
+local count=#A.data.history;R:Open();check(#A.data.history==count,"completed visit reload does not duplicate receipts")
 reset();s=item("ore",100);bags[BAG_BACKPACK][0]=s;plan(characterId,"A",s,20,"advance")
 local update=U.Update;U.Update=function()error("GridBags/ToolsUI.lua:1 fixture display error")end
 R:Open();apply();U.Update=update

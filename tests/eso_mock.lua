@@ -31,6 +31,11 @@ function methods:GetText() return self.text or "" end
 function methods:SetHandler(k, v) self.handlers[k] = v end
 function methods:GetHandler(k) return self.handlers[k] end
 function methods:SetEnabled(v) self.enabled = v end
+function methods:SetTexture(v) self.texture = v end
+function methods:SetNormalTexture(v) self.normalTexture = v end
+function methods:SetPressedTexture(v) self.pressedTexture = v end
+function methods:SetMouseOverTexture(v) self.mouseOverTexture = v end
+function methods:EnableMouseButton() end
 function methods:SetMouseEnabled(v) self.mouseEnabled = v end
 function methods:SetKeyboardEnabled(v) self.keyboardEnabled = v end
 function methods:SetEditEnabled(v) self.editEnabled = v end
@@ -68,7 +73,7 @@ local function control(name, template)
             if button == MOUSE_BUTTON_INDEX_LEFT then edit:TakeFocus() end
         end
     end
-    if template == "ZO_PlayerInventorySlot" then
+    if template == "ZO_PlayerInventorySlot" or template == "ZO_StoreEntrySlot" then
         c.children.Button = control((name or "") .. "Button")
         for key, handler in pairs(nativeHandlers) do c.children.Button.handlers[key] = handler end
         for _, key in ipairs({ "Name", "SellPrice", "SellPriceText", "Status", "TraitInfo", "SellInformation", "ItemCondition", "Research", "CSMark" }) do

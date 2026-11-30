@@ -211,4 +211,59 @@ check(R:ReconcileArrivals()==0 and #requests==0,'duplicate-goal completion never
 reset();stack=item('unique belt',1,'belt',1);bags[BAG_BACKPACK][0]=stack;p=add('old-source',characterId,stack,1)
 duplicate=add(R.BANK,'other-target',stack,1)
 check(R:ReconcileArrivals()==1 and p.state=='done'and duplicate.state=='bank','exact direct arrival completes source goal without fulfilling another recipient goal')
+reset()
+sizes[BAG_BACKPACK], sizes[BAG_BANK] = 2, 2
+local deposit, withdraw, later = item("ore",10), item("rune",10), item("wood",10)
+bags[BAG_BACKPACK][0], bags[BAG_BACKPACK][1] = deposit, later
+bags[BAG_BANK][0], bags[BAG_BANK][1] = withdraw, item("ore",20)
+local pickup = add(R.BANK,characterId,withdraw,10,"advance")
+local merge = add(characterId,R.BANK,deposit,10,"advance")
+local followup = add(characterId,R.BANK,later,10,"advance")
+R:Open()
+check(#requests==1 and requests[1][1]==BAG_BACKPACK and requests[1][4]==1,
+    "full inventories begin with a merge that frees a backpack slot")
+apply(); R:Tick()
+check(#requests==2 and requests[2][1]==BAG_BANK and requests[2][4]==0,
+    "withdrawal reuses the verified empty backpack slot on the same visit")
+apply(); R:Tick()
+check(#requests==3 and requests[3][3]==BAG_BANK and requests[3][4]==0,
+    "withdrawal frees a bank slot for the remaining deposit")
+apply(); R:Tick()
+check(merge.state=="done" and pickup.state=="done" and followup.state=="done" and R.data.visit.completed==3,
+    "all three plans settle during one bank opening")
+
+reset()
+sizes[BAG_BACKPACK], sizes[BAG_BANK] = 1, 1
+deposit, withdraw = item("ore",10), item("rune",10)
+bags[BAG_BACKPACK][0], bags[BAG_BANK][0] = deposit, withdraw
+local waiting = add(characterId,R.BANK,deposit,10,"advance")
+R:Open(); R:Tick()
+check(#requests==0 and waiting.reasonCode=="BANK_FULL" and R.data.visit.status:find("bank needs"),
+    "a capacity stop records the blockage without submitting a move")
+bags[BAG_BANK][0].id = deposit.id + 100
+bags[BAG_BANK][0].variant = deposit.variant
+EVENT_MANAGER.events.GridBagsRouting[EVENT_INVENTORY_SINGLE_SLOT_UPDATE](nil,BAG_BANK)
+R:Tick(); check(#requests==1,"a live compatible stack change wakes deferred work")
+apply(); R:Tick()
+
+reset()
+deposit, later = item("ore",10), item("wood",10)
+bags[BAG_BACKPACK][0], bags[BAG_BACKPACK][1] = deposit, later
+waiting = add(characterId,R.BANK,deposit,10)
+R:Open(); R:Skip(true); R:Tick()
+local newPlan = add(characterId,R.BANK,later,10)
+G.continueTransfers:GetHandler("OnClicked")()
+check(R.current and R.current.uid==tostring(later.id) and #requests==0,
+    "Continue includes new plans and preserves skips and approvals")
+R:Confirm(false); apply(); R:Tick()
+check(waiting.state=="source" and newPlan.state=="done","only the newly confirmed plan moved")
+
+reset()
+deposit, later = item("ore",10), item("wood",10)
+bags[BAG_BACKPACK][0], bags[BAG_BACKPACK][1] = deposit, later
+add(characterId,R.BANK,deposit,10,"advance")
+add(characterId,R.BANK,later,10,"advance")
+R:Open(); timestamp=timestamp+5; R:Observe(); R:Tick(); R:Continue()
+check(#requests==1 and R.data.visit.uncertain,"an uncertain receipt stops all further item requests on that visit")
+
 print("PASS: " .. checks .. " routing/approval/failure checks (Lua 5.1, asynchronous mock transfers).")
